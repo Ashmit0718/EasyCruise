@@ -1,0 +1,468 @@
+/* =========================================
+   EasyCruise — Global Styles
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ---- CSS Variables ---- */
+:root {
+  --color-ink: #1C1917;
+  --color-clay: #C4510A;
+  --color-clay-light: #FEF3EC;
+  --color-clay-dark: #8C3A07;
+  --color-sage: #3D7A6F;
+  --color-sage-light: #EAF4F2;
+  --color-stone: #F5F0EB;
+  --color-cream: #FFFDF9;
+  --color-muted: #78716C;
+  --color-border: #E7E0D8;
+  --color-danger: #B91C1C;
+  --color-gold: #D97706;
+
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  --shadow-card: 0 2px 12px rgba(28, 25, 23, 0.07);
+  --shadow-md: 0 4px 24px rgba(28, 25, 23, 0.10);
+  --shadow-lg: 0 8px 40px rgba(28, 25, 23, 0.14);
+
+  --transition: 0.2s ease;
+}
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-stone);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- App Shell (Mobile Frame) ---- */
+.app-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--color-cream);
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (min-width: 600px) {
+  .app-shell {
+    box-shadow: 0 0 0 1px var(--color-border), var(--shadow-lg);
+    min-height: 100vh;
+  }
+}
+
+/* Admin — no shell constraint */
+.admin-root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-stone);
+}
+
+/* ---- Screen Transitions ---- */
+.screen-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.screen-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* ---- Typography Helpers ---- */
+.serif {
+  font-family: var(--font-serif);
+}
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+.muted {
+  color: var(--color-muted);
+}
+.clay {
+  color: var(--color-clay);
+}
+.sage {
+  color: var(--color-sage);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  transition: background var(--transition), transform 0.1s ease, box-shadow var(--transition);
+  text-decoration: none;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-clay {
+  background: var(--color-clay);
+  color: #fff;
+}
+.btn-clay:hover {
+  background: var(--color-clay-dark);
+}
+.btn-sage {
+  background: var(--color-sage);
+  color: #fff;
+}
+.btn-sage:hover {
+  background: #2e5e55;
+}
+.btn-outlined {
+  background: transparent;
+  border: 1.5px solid var(--color-clay);
+  color: var(--color-clay);
+}
+.btn-outlined:hover {
+  background: var(--color-clay-light);
+}
+.btn-outlined-sage {
+  background: transparent;
+  border: 1.5px solid var(--color-sage);
+  color: var(--color-sage);
+}
+.btn-outlined-sage:hover {
+  background: var(--color-sage-light);
+}
+.btn-danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.btn-danger:hover {
+  background: #991b1b;
+}
+.btn-full {
+  width: 100%;
+}
+.btn-lg {
+  padding: 18px 28px;
+  font-size: 18px;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- Form Elements ---- */
+.input-field {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition);
+}
+.input-field:focus {
+  border-color: var(--color-clay);
+  box-shadow: 0 0 0 3px rgba(196, 81, 10, 0.1);
+}
+
+/* ---- Bottom Nav ---- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 70px;
+  background: var(--color-cream);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: stretch;
+  z-index: 100;
+  box-shadow: 0 -2px 12px rgba(28,25,23,0.06);
+}
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition);
+  border: none;
+  background: none;
+  letter-spacing: 0.03em;
+}
+.bottom-nav-item:hover {
+  color: var(--color-clay);
+}
+.bottom-nav-item.active {
+  color: var(--color-clay);
+}
+
+/* ---- Booking Sheet ---- */
+.booking-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 25, 23, 0.5);
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+.booking-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(100%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-cream);
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  z-index: 201;
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.booking-sheet.open {
+  transform: translateX(-50%) translateY(0);
+}
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  margin: 0 auto 24px;
+}
+
+/* ---- SOS Modal ---- */
+.sos-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28,25,23,0.7);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  padding: 24px;
+}
+.sos-modal {
+  background: var(--color-cream);
+  border-radius: var(--radius-xl);
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: modalIn 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes modalIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Status Badge ---- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.status-badge.completed {
+  background: var(--color-sage-light);
+  color: var(--color-sage);
+}
+.status-badge.progress {
+  background: #FFF7ED;
+  color: var(--color-clay);
+}
+.status-badge.arriving {
+  background: #FAFAF0;
+  color: var(--color-gold);
+}
+.status-badge.waiting {
+  background: #FAFAF0;
+  color: var(--color-gold);
+}
+.status-badge.danger {
+  background: #FEF2F2;
+  color: var(--color-danger);
+}
+
+/* ---- SOS Button ---- */
+.sos-btn {
+  width: 100%;
+  height: 60px;
+  background: var(--color-danger);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  animation: sos-pulse 2s infinite;
+  letter-spacing: 0.02em;
+}
+@keyframes sos-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(185, 28, 28, 0); }
+}
+
+/* ---- Marquee ---- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Checkmark Draw Animation ---- */
+@keyframes draw {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes circleDraw {
+  from { stroke-dashoffset: 314; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---- Progress Bar ---- */
+.progress-bar {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+
+/* ---- Star Rating ---- */
+.stars {
+  display: flex;
+  gap: 4px;
+}
+.star {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.star:hover {
+  transform: scale(1.2);
+}
+
+/* ---- Live Pulse Dot ---- */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  animation: live-pulse 1.2s ease infinite;
+}
+
+/* ---- Grain Texture Overlay ---- */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* ---- Drive animation on landing ---- */
+@keyframes drive {
+  0% { transform: translateX(-120px); }
+  100% { transform: translateX(calc(100vw + 120px)); }
+}
+
+/* ---- Utility ---- */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.gap-24 { gap: 24px; }
+.w-full { width: 100%; }
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
